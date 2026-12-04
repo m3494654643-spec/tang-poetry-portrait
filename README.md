@@ -149,17 +149,11 @@ python query_gui.py
 | 飞花令 | 记忆陪练：电脑只接龙、不计分，玩家 60 秒内接一句，目标超过自己的纪录 |
 | 关于 | 数据来源、方法、项目结构；答辩前快速过一遍 |
 
-实现上分三层：`build_cache.py` 把意象、季节、繁体正文预计算成 `poems_full.csv`；`query_engine.py` 只做查询、不依赖界面；`query_gui.py` 负责七页 tkinter 界面，`query_cli.py` 提供同一套逻辑的命令行入口。所以查询台启动只读一个 CSV，不会重新跑 `main.py` 的统计和画图。
+实现上分三层：`build_cache.py` 把意象、季节、繁体正文预计算成 `poems_full.csv`；`query_engine.py` 只做查询、不依赖界面；`query_gui.py` 负责七页 tkinter 界面。所以查询台启动只读一个 CSV，不会重新跑 `main.py` 的统计和画图。
 
 ```powershell
 # 引擎回归测试（不需要打开窗口）
 python tests\test_query_engine.py
-
-# 命令行样例
-cd src
-python query_cli.py stats
-python query_cli.py line "山雨欲来风满楼"
-python query_cli.py feihua 月
 ```
 
 ![存诗量长尾分布](docs/figures/fig2_存诗量长尾分布.png)
@@ -182,9 +176,8 @@ python query_cli.py feihua 月
 │   ├── visualize.py        8 张图
 │   ├── main.py             分析总入口
 │   ├── build_cache.py      生成查询台缓存
-│   ├── query_engine.py     查询逻辑（GUI/CLI 共用）
+│   ├── query_engine.py     查询逻辑（界面共用）
 │   ├── query_gui.py        tkinter 七页界面
-│   └── query_cli.py        命令行版
 ├── tests/
 │   └── test_query_engine.py 引擎回归测试
 ├── data/
@@ -219,7 +212,7 @@ python query_cli.py feihua 月
 
 ## 七、关于代码
 
-项目十个 Python 文件，共 3,912 行：分析链 `loader.py` → `features.py` → `main.py`（调用 `analysis.py`、`network.py`、`visualize.py`）；查询链 `build_cache.py` → `query_engine.py` → `query_gui.py` / `query_cli.py`。两条链共用同一份清洗数据，但查询台只读缓存，不会重算分析。
+项目九个 Python 文件，共 3,573 行：分析链 `loader.py` → `features.py` → `main.py`（调用 `analysis.py`、`network.py`、`visualize.py`）；查询链 `build_cache.py` → `query_engine.py` → `query_gui.py`。两条链共用同一份清洗数据，但查询台只读缓存，不会重算分析。
 
 `tests/test_query_engine.py` 覆盖数据规模、组合查询、查句（含通行本差异）、诗人档案、对比、关系、飞花令和 CSV 导出；全部通过后才会同步到本地报告里的数字。
 
