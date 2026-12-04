@@ -20,3 +20,8 @@ Thumbs.db
 
 # Office 临时文件
 ~$*
+
+# 实验报告只保存在本地，不上传
+report-*.docx
+Python编程基础实验报告-*.docx
+*.docx
