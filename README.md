@@ -4,6 +4,8 @@
 
 一个数据分析项目：从原始 JSON 到清洗、统计、可视化。
 
+> 如果只想看“能查、能比、能玩”的交互查询台：双击 **`启动查询台.bat`**，详细说明见 [docs/查询台说明.md](docs/查询台说明.md)。
+
 ---
 
 ## 一、快速开始
@@ -47,7 +49,16 @@ cd src
 python main.py
 ```
 
-> **必须先进 `src` 目录。** 六个文件之间是同级 import，在仓库根目录跑 `python src/main.py` 会报 `ModuleNotFoundError`。
+> **必须先进 `src` 目录。** 分析模块之间是同级 import，在仓库根目录跑 `python src/main.py` 会报 `ModuleNotFoundError`。
+
+如果只想用查询台，不需要跑 `main.py`：
+
+```bash
+cd src
+python query_gui.py
+```
+
+或者在项目根目录双击 `启动查询台.bat`。查询台只读 `data/poems_full.csv` 缓存，不会重算分析。
 
 ### 成功的标志
 
@@ -56,7 +67,7 @@ python main.py
 | `data/json/` 里的文件数 | **58 个** `poet.tang.*.json`，共约 24 MB |
 | 运行耗时 | 十几秒 |
 | 最后一行输出 | `全部完成，用时 xx 秒` |
-| `output/` 里的文件数 | **21 个**（8 张 PNG + 13 张 CSV） |
+| `output/` 里的文件数 | **21 个**（8 张 PNG + 13 张 CSV），另有 `output/gui/` 截图 |
 | 抽样核对 | 打开 `output/M1_top_authors.csv`，第一行应是 **白居易 3009 首** |
 
 五个都对上，说明数据、环境、代码三样都没问题。
@@ -131,15 +142,31 @@ python main.py
 ```
 .
 ├── src/
-│   ├── loader.py      读 JSON、繁转简、清洗、算句数/字数/诗体  194 行
-│   ├── features.py    意象词表与季节词表的字频统计             77 行
-│   ├── analysis.py    产量、意象、共现、TF-IDF、季节密度       259 行
-│   ├── network.py     从诗题抽人名、建赠答网络                 111 行
-│   ├── visualize.py   8 张图的绘制                             275 行
-│   └── main.py        总入口，按顺序跑完六步                   135 行
-├── data/json/         原始分片（需自行下载）
-├── output/            运行产物：8 图 + 13 表
-└── docs/figures/      README 用的图
+│   ├── loader.py           读 JSON、繁转简、清洗、算句数/字数/诗体
+│   ├── features.py         意象词表与季节词表的字频统计
+│   ├── analysis.py         产量、意象、共现、TF-IDF、季节密度
+│   ├── network.py          赠答网络
+│   ├── visualize.py        8 张图
+│   ├── main.py             分析总入口
+│   ├── build_cache.py      生成查询台缓存
+│   ├── query_engine.py     查询逻辑（GUI/CLI 共用）
+│   ├── query_gui.py        tkinter 七页界面
+│   └── query_cli.py        命令行版
+├── tests/
+│   └── test_query_engine.py 引擎回归测试
+├── data/
+│   ├── poems.csv           清洗后的数据
+│   ├── poems_full.csv      查询台缓存
+│   └── json/               原始 58 个分片（需自行下载）
+├── output/
+│   ├── fig*.png / M*.csv   报告图表
+│   └── gui/                查询台截图
+├── docs/
+│   ├── 查询台说明.md
+│   └── figures/            README 配图
+├── 启动查询台.bat
+├── requirements.txt
+└── README.md
 ```
 
 
